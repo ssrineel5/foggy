@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const body = document.body;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TEST_MS = 60000;
+let on = false;                         // true while a test is running
 
 /* ---------- Saving on this device ---------- */
 const memory = {};
@@ -11,12 +12,33 @@ const load = (key, empty) => { try { return JSON.parse(localStorage.getItem(key)
 const save = (key, value) => { memory[key] = value; try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } };
 const getTests = () => load('foggy.tests', []);
 
+/* ---------- The 3D lighthouse, with the drawn one as a stand-in ---------- */
+let world = null;
+const stops = document.getElementsByClassName('chapter');
+function follow() {                      // 0 at the top, then 1, 2, 3 as each chapter reaches the middle of the screen
+  if (!world) return;
+  let from = 0, i = 0;
+  for (const c of stops) { const to = c.offsetTop + c.offsetHeight / 2 - innerHeight / 2; if (scrollY < to) return world.scroll(i + (scrollY - from) / (to - from)); from = to; i++; }
+  world.scroll(i + (scrollY - from) / innerHeight);
+}
+import('./scene.js').then(({ createScene }) => {
+  const canvas = $('world');
+  canvas.addEventListener('scenelost', () => { world = null; body.classList.remove('three'); });
+  const made = createScene(canvas, { calm, flash: $('flash') });
+  if (on) return;                       // never change the picture in the middle of a test
+  world = made; world.view(body.dataset.view, Number(body.dataset.fog ?? 0)); follow(); body.classList.add('three');
+}).catch(() => { /* no 3D on this device: the drawing stays */ });
+addEventListener('scroll', follow, { passive: true });
+const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .35 });
+document.querySelectorAll('.chapter>div').forEach(c => seen.observe(c));
+
 /* ---------- Small effects ---------- */
 function show(view) {
   body.dataset.view = view;
   delete body.dataset.fog;
   for (const id of ['home', 'setup', 'play', 'result']) $(id).hidden = id !== view;
-  scrollTo(0, 0);
+  scrollTo({ top: 0, behavior: 'instant' });
+  world?.view(view); follow();
   if (view === 'home') drawHome();
   if (view === 'home' || view === 'result') stopCamera();
   if (view === 'setup') document.querySelector('#setup h2').focus({ preventScroll: true });
@@ -153,7 +175,7 @@ $('eyeBtn').addEventListener('click', async () => {
 });
 
 /* ---------- The 60-second test ---------- */
-let on = false, taps, early, missed, lit, litAt, lightDue, endsAt, timer, raf, frames, lastLook;
+let taps, early, missed, lit, litAt, lightDue, endsAt, timer, raf, frames, lastLook;
 const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
 function lamp(state) { lit = state; body.classList.toggle('lit', state); }
 function queueLight() {
@@ -218,10 +240,10 @@ function finish() {
   const restedCount = tests.filter(t => t.rested).length;
   draw(now, verdict, normal, plan, restedCount);
   chime();
-  if ((now.rested && restedCount === TESTS_FOR_NORMAL) || (challenge && now.ms < challenge.ms)) confetti();
+  if (verdict.level === 0 && (now.rested && restedCount === TESTS_FOR_NORMAL) || (challenge && now.ms < challenge.ms)) confetti();
 }
 function draw(now, { level, change, heavyEyes }, normal, plan, restedCount, sample = false) {
-  show('result'); body.dataset.fog = level; current = now;
+  show('result'); body.dataset.fog = level; world?.view('result', level); current = now;
   $('badge').hidden = !sample; $('after').hidden = $('share').hidden = sample;
   const big = change === null ? String(now.ms) : Math.abs(change) + '%';
   $('num').replaceChildren(...[...big].map((c, i) => { const s = make('i', c); s.style.setProperty('--i', i); return s; }));
