@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foggy: a 60-second tiredness test</title>
+<meta name="description" content="Tap when the lighthouse lights up. In 60 seconds, Foggy checks your reactions and your eyes and shows how tired your brain is.">
+<meta name="theme-color" content="#0b2427">
+<link rel="canonical" href="https://ssrineel5.github.io/foggy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foggy">
+<meta property="og:title" content="How foggy is your brain?">
+<meta property="og:description" content="A 60-second tiredness test. Tap when the lighthouse lights up.">
+<meta property="og:url" content="https://ssrineel5.github.io/foggy/">
+<meta property="og:image" content="https://ssrineel5.github.io/foggy/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lighthouse glowing in the fog beside the words: How foggy is your brain?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+
+<div id="scene" aria-hidden="true">
+  <svg class="hills" viewBox="0 0 1000 400" preserveAspectRatio="none">
+    <path class="h1" d="M0 130q230-110 480-30t520-50v350H0z"/>
+    <path class="h2" d="M0 220q260-90 520-20t480-50v250H0z"/>
+  </svg>
+  <svg class="house" viewBox="0 0 300 560">
+    <defs><radialGradient id="glow">
+      <stop offset="0" stop-color="#fff6d8"/><stop offset=".12" stop-color="#ffe19a"/><stop offset=".25" stop-color="#ffc145" stop-opacity=".85"/><stop offset=".45" stop-color="#ffc145" stop-opacity=".4"/><stop offset=".7" stop-color="#ffc145" stop-opacity=".12"/><stop offset="1" stop-color="#ffc145" stop-opacity="0"/>
+    </radialGradient></defs>
+    <path class="wall" d="M118 170h64l40 600H78z"/>
+    <path class="shade" d="M156 170h26l40 600h-54z"/>
+    <path class="band" d="M112.7 250h74.6l5.7 86h-86zM101 424h98l5.5 82h-109z"/>
+    <path class="iron" d="M100 156h100v16H100zM110 78h80v10h-80zM114 78l36-44 36 44zM116 88h7v68h-7zM177 88h7v68h-7z"/>
+    <path class="glass" d="M123 88h54v68h-54z"/>
+    <g class="lamp"><circle cx="150" cy="122" r="230" fill="url(#glow)"/><circle cx="150" cy="122" r="34" fill="#fff6d8"/></g>
+  </svg>
+  <svg class="front" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0 90q300-110 560-40t440 0v250H0z"/></svg>
+  <div class="fog"><i></i><i></i><i></i></div>
+</div>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <p id="dare" class="mark" hidden></p>
+      <h1 class="reveal"><span>How foggy</span> <span>is your brain?</span></h1>
+      <p class="lead">Tap when the lighthouse lights up. In 60 seconds, Foggy checks your reactions and your eyes and tells you how tired you really are.</p>
+      <div class="actions">
+        <button class="btn" data-go="setup">Start the test</button>
+        <button class="btn quiet" id="sample">See a sample result</button>
+      </div>
+    </div>
+
+    <div class="deep">
+      <div class="how">
+        <h2>Tired people often say they're fine</h2>
+        <p>Your reactions are harder to argue with. Foggy measures you against <em class="mark">your own normal.</em></p>
+        <ol>
+          <li><b>Tap the light.</b> The lamp comes on at random moments. A tired brain is slower, and sometimes misses it.</li>
+          <li><b>Let it watch your eyes.</b> This part is optional. AI on your device looks for long blinks. The video is never saved or sent.</li>
+          <li><b>See what changed.</b> After three rested tests, Foggy knows your normal and can tell you when you're off it.</li>
+        </ol>
+        <a class="more" href="https://www.nasa.gov/aeronautics/nasa-research-app-helps-fight-fatigue-in-flight-space-and-more/" target="_blank" rel="noopener">How NASA uses a similar test <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div class="past">
+        <h2>Your tests</h2>
+        <p id="none">Nothing yet. Your last results will stack up here, saved only on this device.</p>
+        <div id="stack" class="stack" tabindex="0" role="group" aria-label="Your last results" hidden></div>
+        <div id="friends" hidden><p>Friends who challenged you</p><ul class="avatars"></ul></div>
+      </div>
+
+      <footer><p>Foggy gives an estimate. It isn't a medical test, and a good result never means you're safe to drive.</p><p>Made by Srineel Raghavendra</p></footer>
+    </div>
+  </section>
+
+  <section id="setup" hidden>
+    <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+    <h2 tabindex="-1">Before you start</h2>
+
+    <div class="field">
+      <span id="whatLabel">What are you about to do?</span>
+      <div class="menu">
+        <button type="button" id="what" class="pick" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="whatLabel whatText"><span id="whatText">Nothing special</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul id="whatList" role="listbox" aria-labelledby="whatLabel" tabindex="-1"></ul>
+      </div>
+    </div>
+
+    <label class="check"><input type="checkbox" id="rested"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>I feel rested right now<small>Foggy learns your normal from these tests</small></span></label>
+
+    <div class="eye">
+      <div class="view"><video id="cam" muted playsinline></video><div class="skeleton"></div><svg class="ok" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 14-15"/></svg></div>
+      <div><p id="eyeText" role="status">Eye check is off. Turn it on for a fuller result.</p>
+      <button type="button" class="btn quiet" id="eyeBtn"><span>Turn on eye check</span></button></div>
+    </div>
+
+    <button class="btn" id="begin">I'm ready</button>
+    <p class="tip">Turn the brightness up, use one finger, and don't tap early.</p>
+  </section>
+
+  <section id="play" hidden tabindex="0" role="button" aria-label="Tap or press space when the lamp lights up">
+    <div class="bar"><i></i></div>
+    <p id="hint"></p>
+  </section>
+
+  <section id="result" hidden>
+    <p id="badge" class="mark" hidden>Sample result</p>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <div class="slab">
+      <p class="num"><span id="num"></span><small id="unit"></small></p>
+      <p id="meaning"></p>
+      <dl><div><dt>Flashes answered</dt><dd id="r1"></dd></div><div><dt>Slow or missed</dt><dd id="r2"></dd></div><div><dt>Early taps</dt><dd id="r3"></dd></div><div><dt>Eyes</dt><dd id="r4"></dd></div></dl>
+    </div>
+    <p id="advice"></p>
+    <div class="actions" id="after">
+      <button class="btn" id="again">Test again</button>
+      <button class="like" id="like" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span>Feels right</span></button>
+      <div class="plus" id="plus">
+        <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button id="plusBtn" aria-expanded="false" aria-label="More options"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button class="sub" id="copy" aria-label="Copy result"><svg viewBox="0 0 24 24" class="swap"><path class="a" d="M9 9h10v11H9zM15 9V4H5v11h4"/><path class="b" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        <button class="sub" id="wipe" aria-label="Delete my tests"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+      </div>
+    </div>
+    <form id="share" novalidate>
+      <label for="name">Challenge a friend</label>
+      <blockquote id="quote"></blockquote>
+      <div class="input"><input id="name" maxlength="16" autocomplete="nickname" placeholder="Your nickname" aria-describedby="nameErr"><button type="button" id="clear" aria-label="Clear nickname" hidden><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+      <p id="nameErr" role="alert"></p>
+      <button class="btn quiet"><span>Copy challenge link</span></button>
+    </form>
+    <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Home</button>
+  </section>
+</main>
+
+<div id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<svg width="0" height="0" class="defs" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg>
+<noscript><p class="nojs">Foggy needs JavaScript to run the test.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
