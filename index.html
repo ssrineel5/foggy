@@ -22,10 +22,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
 </head>
 <body data-view="home">
 
 <div id="scene" aria-hidden="true">
+  <div class="flat">
   <svg class="hills" viewBox="0 0 1000 400" preserveAspectRatio="none">
     <path class="h1" d="M0 130q230-110 480-30t520-50v350H0z"/>
     <path class="h2" d="M0 220q260-90 520-20t480-50v250H0z"/>
@@ -43,6 +45,9 @@
   </svg>
   <svg class="front" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0 90q300-110 560-40t440 0v250H0z"/></svg>
   <div class="fog"><i></i><i></i><i></i></div>
+  </div>
+  <canvas id="world"></canvas>
+  <canvas id="flash"></canvas>
 </div>
 
 <main>
@@ -57,18 +62,21 @@
       </div>
     </div>
 
-    <div class="deep">
-      <div class="how">
-        <h2>Tired people often say they're fine</h2>
-        <p>Your reactions are harder to argue with. Foggy measures you against <em class="mark">your own normal.</em></p>
-        <ol>
-          <li><b>Tap the light.</b> The lamp comes on at random moments. A tired brain is slower, and sometimes misses it.</li>
-          <li><b>Let it watch your eyes.</b> This part is optional. AI on your device looks for long blinks. The video is never saved or sent.</li>
-          <li><b>See what changed.</b> After three rested tests, Foggy knows your normal and can tell you when you're off it.</li>
-        </ol>
-        <a class="more" href="https://www.nasa.gov/aeronautics/nasa-research-app-helps-fight-fatigue-in-flight-space-and-more/" target="_blank" rel="noopener">How NASA uses a similar test <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      </div>
+    <div class="chapter"><div>
+      <h2>Tap the light.</h2>
+      <p>The lamp comes on at random moments. A tired brain is slower, and sometimes misses it.</p>
+    </div></div>
+    <div class="chapter"><div>
+      <h2>Let it watch your eyes.</h2>
+      <p>AI on your device looks for long blinks. It's optional, and the video is never saved or sent.</p>
+    </div></div>
+    <div class="chapter"><div>
+      <h2>See through the fog.</h2>
+      <p>After three rested tests, Foggy measures you against <em class="mark">your own normal.</em></p>
+      <a class="more" href="https://www.nasa.gov/aeronautics/nasa-research-app-helps-fight-fatigue-in-flight-space-and-more/" target="_blank" rel="noopener">How NASA uses a similar test <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div></div>
 
+    <div class="deep">
       <div class="past">
         <h2>Your tests</h2>
         <p id="none">Nothing yet. Your last results will stack up here, saved only on this device.</p>
